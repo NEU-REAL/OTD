@@ -1,0 +1,12 @@
+<launch>
+  <!-- Headless OTD run on one SemanticKITTI benchmark window (no RViz).
+       seq: 00 01 02 05 07 (selects config/kitti_<seq>.yaml);
+       dataset_path overrides the author's hard-coded path. -->
+  <arg name="seq" default="00" />
+  <arg name="dataset_path" default="/data/sequences/$(arg seq)" />
+
+  <rosparam command="load" file="$(find otd)/config/kitti_$(arg seq).yaml" />
+  <param name="dataset/dataset_path" value="$(arg dataset_path)" />
+
+  <node pkg="otd" type="run_otd_KITTI" name="otd_KITTI" output="screen" required="true" />
+</launch>
